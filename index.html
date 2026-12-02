@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choti Haveli — Customer Menu & Order</title>
+  <style>
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{max-width:580px;margin:0 auto;padding:14px;background:#f8fafc;color:#0f172a}
+    body.big-text{font-size:112%}
+    .header{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;padding:16px;border-radius:12px;margin-bottom:10px}
+    .header h1{margin:0 0 4px;font-size:24px}
+    .top-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+    .tool-btn{padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer}
+    .tool-btn.active{background:#0f172a;color:#fff}
+    .banner-special{background:#ecfdf5;border:1px solid #86efac;color:#166534;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:10px}
+    .waiter-bar{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:12px;margin-bottom:12px}
+    .btn-waiter{width:100%;padding:12px;background:#ea580c;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+    .waiter-box{margin-top:10px;padding-top:10px;border-top:1px dashed #fed7aa;display:none}
+    .quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .chip{padding:6px 9px;border-radius:999px;border:1px solid #fdba74;background:#fff;color:#9a3412;font-size:12px;font-weight:700;cursor:pointer}
+    .loc-box,.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:12px}
+    .loc-title{font-weight:700;margin-bottom:4px}
+    .loc-addr{color:#475569;font-size:14px;margin-bottom:8px}
+    .map-btn{display:inline-block;background:#0f172a;color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600}
+    .offer{background:#fef3c7;color:#92400e;padding:10px 12px;border-radius:8px;font-weight:700;font-size:14px;margin-bottom:10px;border:1px solid #fde68a}
+    .progress-wrap{background:#e2e8f0;height:8px;border-radius:999px;overflow:hidden;margin-top:6px}
+    .progress-bar{background:#16a34a;height:100%;width:0%;transition:width .25s}
+    .cat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .cat-btn{padding:6px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-weight:700;cursor:pointer}
+    .cat-btn.active{background:#16a34a;color:#fff;border-color:#16a34a}
+    .item-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .item-name{font-weight:700;font-size:15px}
+    .tag-best{background:#fef08a;color:#854d0e;font-size:11px;padding:2px 6px;border-radius:5px;margin-left:4px;font-weight:800}
+    .tag-veg{background:#dcfce7;color:#166534;font-size:11px;padding:2px 6px;border-radius:5px;margin-left:4px;font-weight:700}
+    .item-meta{font-size:12px;color:#64748b;margin-top:3px}
+    .item-price{color:#16a34a;font-weight:800;margin-top:4px;font-size:15px}
+    .qty-box{display:flex;align-items:center;gap:8px}
+    .qty-btn{width:34px;height:34px;border-radius:8px;border:1px solid #cbd5e1;background:#f1f5f9;font-size:18px;font-weight:bold;cursor:pointer}
+    .qty-val{min-width:22px;text-align:center;font-weight:800}
+    .sec-title{font-weight:800;font-size:15px;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
+    textarea{min-height:68px;resize:vertical}
+    .row-flex{display:flex;gap:8px;margin-top:6px}
+    .btn-sec{padding:10px 12px;border-radius:8px;border:1px solid #0f172a;background:#f1f5f9;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer}
+    .badge-ok{color:#166534;background:#dcfce7;padding:5px 8px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin-top:6px}
+    .badge-warn{color:#991b1b;background:#fee2e2;padding:5px 8px;border-radius:6px;font-size:12px;font-weight:700;display:inline-block;margin-top:6px}
+    .pay-choice{display:flex;gap:14px;margin-top:10px;font-size:14px;font-weight:700}
+    .btn-place{width:100%;padding:14px;margin-top:12px;background:#16a34a;color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+    .summary-line{display:flex;justify-content:space-between;margin:5px 0;font-size:15px}
+    .total-line{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:18px;font-weight:800}
+    .status{margin-top:12px;padding:12px;border-radius:8px;background:#f1f5f9;font-weight:600;font-size:14px;white-space:pre-line}
+    .status.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+    .status.err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+    .receipt{margin-top:10px;padding:12px;border:1px dashed #16a34a;border-radius:8px;background:#f0fdf4;font-size:13px;display:none}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Choti Haveli</h1>
+    <div>100% Pure Veg • Fresh & Hot • <span id="tableBadge">Table 1</span> • ~10-15 min</div>
+  </div>
+
+  <div class="top-tools">
+    <select id="langSelect" onchange="applyLanguage()" style="width:auto;margin:0;padding:6px 8px;font-size:12px;font-weight:700">
+      <option value="hinglish">Hinglish</option>
+      <option value="hindi">हिन्दी</option>
+      <option value="english">English</option>
+    </select>
+    <button type="button" class="tool-btn" id="textBtn" onclick="toggleBigText()">Aa Big Text</button>
+    <button type="button" class="tool-btn" onclick="speakSummary()">Sunayein</button>
+    <button type="button" class="tool-btn" onclick="repeatLastOrder()">Pichla Order</button>
+    <button type="button" class="tool-btn" onclick="shareMenu()">Share</button>
+  </div>
+
+  <div class="banner-special">Aaj Ka Special: Evening Combo (Full Chowmein + Half Chaat) ₹90</div>
+
+  <div class="waiter-bar">
+    <button type="button" class="btn-waiter" id="waiterMainBtn" onclick="toggleWaiterBox()">Call Waiter (Spicy / Less Spicy / Without Onion / Help)</button>
+    <div id="waiterBox" class="waiter-box">
+      <div style="font-size:13px;font-weight:700;color:#9a3412">Waiter ko kya batana ya poochna hai?</div>
+      <div class="quick-chips">
+        <button type="button" class="chip" onclick="setWaiterQuick('Spicy (Teekha) chahiye')">Spicy</button>
+        <button type="button" class="chip" onclick="setWaiterQuick('Less Spicy (Kam Teekha) chahiye')">Less Spicy</button>
+        <button type="button" class="chip" onclick="setWaiterQuick('Without Onion (Bina Pyaaz) chahiye')">Without Onion</button>
+        <button type="button" class="chip" onclick="setWaiterQuick('Pani / Glass chahiye')">Pani</button>
+        <button type="button" class="chip" onclick="setWaiterQuick('Waiter se baat karni hai')">Baat Karni Hai</button>
+      </div>
+      <select id="waiterReason">
+        <option value="Waiter se baat karni hai / Order mein madad chahiye">Waiter se baat karni hai / Madad chahiye</option>
+        <option value="Spicy (Teekha) chahiye">Spicy (Teekha) chahiye</option>
+        <option value="Less Spicy (Kam Teekha) chahiye">Less Spicy (Kam Teekha) chahiye</option>
+        <option value="Without Onion (Bina Pyaaz) chahiye">Without Onion (Bina Pyaaz) chahiye</option>
+        <option value="Pani / Glass chahiye">Pani / Glass chahiye</option>
+        <option value="Other / Custom Taste">Other / Kuch aur batana hai</option>
+      </select>
+      <input type="text" id="waiterNote" maxlength="140" placeholder="Optional note (e.g. kam mirch, extra chutney)" />
+      <button type="button" class="btn-place" style="background:#ea580c;margin-top:8px;padding:10px;font-size:14px" onclick="sendWaiterCall()">Waiter Request Ready Karein</button>
+      <div id="waiterStatus" style="margin-top:8px;font-size:13px;font-weight:700"></div>
+    </div>
+  </div>
+
+  <div class="loc-box">
+    <div class="loc-title">शाह भवन वार्ड नो.14</div>
+    <div class="loc-addr">ward no.14, Shah Bhawan, Haribela, Lokhar, Bela, Bihar 843317</div>
+    <a class="map-btn" href="https://maps.app.goo.gl/XTZmJGb8cRKjFZCY9" target="_blank" rel="noopener">Restaurant Location (Google Maps)</a>
+  </div>
+
+  <div class="offer">
+    <div id="offerText">Offer: ₹200+ order par ₹25 OFF!</div>
+    <div id="offerHint" style="font-size:12px;margin-top:3px;font-weight:600">₹200 ke offer ke liye ₹200 aur jodein.</div>
+    <div class="progress-wrap"><div class="progress-bar" id="offerBar"></div></div>
+  </div>
+
+  <div class="card" style="padding:10px">
+    <input type="search" id="searchInput" oninput="renderMenu()" placeholder="Item search karein (chaat, chowmein, burger, combo)..." style="margin-top:0" />
+    <div class="cat-tabs" id="catTabs"></div>
+  </div>
+
+  <div id="menuList"></div>
+
+  <div class="card">
+    <div class="sec-title">1. Order Type, Area & Customer Details</div>
+    <select id="orderType" onchange="onOrderTypeChange()">
+      <option value="DINE_IN">Table / Dine-in</option>
+      <option value="HOME_DELIVERY">Home Delivery</option>
+    </select>
+    <select id="areaQuick" onchange="onAreaQuickChange()">
+      <option value="">Area / Village Quick Select (Optional)</option>
+      <option value="Shah Bhawan, Ward No. 14">Shah Bhawan, Ward No. 14</option>
+      <option value="Haribela">Haribela</option>
+      <option value="Lokhar">Lokhar</option>
+      <option value="Bela">Bela</option>
+    </select>
+    <select id="deliverySlot">
+      <option value="Turant (ASAP)">Delivery Slot: Turant (ASAP)</option>
+      <option value="5:30 PM - 6:30 PM">5:30 PM - 6:30 PM</option>
+      <option value="6:30 PM - 7:30 PM">6:30 PM - 7:30 PM</option>
+      <option value="7:30 PM - 8:30 PM">7:30 PM - 8:30 PM</option>
+    </select>
+    <input type="text" id="custName" maxlength="80" placeholder="Aapka Poora Naam *" />
+    <input type="tel" id="custPhone" maxlength="10" placeholder="10-Digit Mobile Number *" />
+  </div>
+
+  <div class="card">
+    <div class="sec-title">2. Location Permission, Current Location & Delivery/Share Location *</div>
+    <div class="row-flex" style="flex-wrap:wrap">
+      <button type="button" class="btn-sec" onclick="fetchCurrentLocation()">Current Location Le</button>
+      <button type="button" class="btn-sec" onclick="shareCustomerLocation()">Share Location</button>
+      <select id="savedAddrSelect" onchange="applySavedAddr()" style="width:auto;margin:0;padding:8px;font-size:12px">
+        <option value="">Saved Address</option>
+      </select>
+    </div>
+    <div id="gpsInfo" class="badge-warn">Location Permission / Current Location Pending</div>
+
+    <select id="addrTag">
+      <option value="Ghar / Home">Address Tag: Ghar / Home</option>
+      <option value="Office / Shop">Address Tag: Office / Shop</option>
+      <option value="Friend's Home">Address Tag: Friend's Home</option>
+    </select>
+    <input type="text" id="landmarkInput" maxlength="120" placeholder="Landmark / Nishaan (e.g. Mandir ke paas, Chowk)" />
+    <textarea id="customLocation" maxlength="400" placeholder="Ghar, Office, Friend's Home ya kisi bhi jagah ka poora address / location link yahan likhein *"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">3. Bill, Coupon & Place Order</div>
+    <div class="summary-line"><span>Subtotal:</span><span id="subTotal">₹0</span></div>
+    <div class="summary-line" style="color:#16a34a"><span>Discount (₹200+ par ₹25 OFF + Coupon):</span><span id="discount">-₹0</span></div>
+    <div class="total-line"><span>Payable Total:</span><span id="finalTotal">₹0</span></div>
+
+    <div class="row-flex">
+      <input type="text" id="couponInput" maxlength="20" placeholder="Coupon (HAVELI10 / FIRST20)" style="margin-top:0" />
+      <button type="button" class="btn-sec" onclick="applyCoupon()">Apply</button>
+    </div>
+
+    <div class="pay-choice">
+      <label><input type="radio" name="payMode" value="UPI / Online" checked style="width:auto;margin:0 4px 0 0" /> Pay Online / UPI</label>
+      <label><input type="radio" name="payMode" value="COD (Cash)" style="width:auto;margin:0 4px 0 0" /> COD (Cash)</label>
+    </div>
+
+    <button class="btn-place" id="placeBtn" onclick="placeOrder()">Place Order</button>
+    <div id="statusBox" class="status">Details aur location bharein, phir Place Order dabayein.</div>
+    <div id="receiptBox" class="receipt"></div>
+  </div>
+
+  <script>
+    const menuData = [
+      { id: 1, name: "Special Chaat (Half)", cat: "Chaat", price: 30, qty: 1, prep: "8 min", serves: "1 Person", best: true, ing: "Matar, papdi, chutneys & chaat masala", note: "" },
+      { id: 2, name: "Special Chaat (Full)", cat: "Chaat", price: 50, qty: 1, prep: "10 min", serves: "1-2 People", best: true, ing: "Extra matar, papdi, chutneys & chaat masala", note: "" },
+      { id: 3, name: "Masala Chowmein (Half)", cat: "Chowmein", price: 40, qty: 0, prep: "10 min", serves: "1 Person", best: false, ing: "Noodles, veggies & sauces", note: "" },
+      { id: 4, name: "Masala Chowmein (Full)", cat: "Chowmein", price: 70, qty: 0, prep: "12 min", serves: "2 People", best: true, ing: "Full noodles, veggies & spicy masala", note: "" },
+      { id: 5, name: "Crispy Burger", cat: "Burger", price: 55, qty: 0, prep: "9 min", serves: "1 Person", best: false, ing: "Crispy veg patty, bun & salad", note: "" },
+      { id: 6, name: "Solo Combo (Burger + Cold Drink)", cat: "Combos", price: 80, qty: 0, prep: "10 min", serves: "1 Person", best: true, ing: "Crispy Burger + Cold Drink", note: "" },
+      { id: 7, name: "Evening Combo (Full Chowmein + Half Chaat)", cat: "Combos", price: 90, qty: 0, prep: "14 min", serves: "2 People", best: true, ing: "Full Chowmein + Half Chaat", note: "" }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const tableNo = params.get("table") || "Table 1";
+    document.getElementById("tableBadge").textContent = tableNo;
+
+    let selectedCat = "All", currentCoords = null, couponDiscount = 0;
+
+    const I18N = {
+      hinglish: { offer: "Offer: ₹200+ order par ₹25 OFF!", place: "Place Order", waiter: "Call Waiter (Spicy / Less Spicy / Without Onion / Help)" },
+      hindi: { offer: "ऑफर: ₹200+ के ऑर्डर पर ₹25 की छूट!", place: "ऑर्डर करें (Place Order)", waiter: "वेटर बुलाएं (तीखा / कम तीखा / बिना प्याज़ / मदद)" },
+      english: { offer: "Offer: ₹25 OFF on orders of ₹200+!", place: "Place Order", waiter: "Call Waiter (Spicy / Less Spicy / Without Onion / Help)" }
+    };
+
+    function applyLanguage() {
+      const t = I18N[document.getElementById("langSelect").value] || I18N.hinglish;
+      document.getElementById("offerText").textContent = t.offer;
+      document.getElementById("placeBtn").textContent = t.place;
+      document.getElementById("waiterMainBtn").textContent = t.waiter;
+    }
+
+    function toggleBigText() {
+      document.body.classList.toggle("big-text");
+      document.getElementById("textBtn").classList.toggle("active");
+    }
+
+    function speakSummary() {
+      if (!("speechSynthesis" in window)) return setStatus("Voice read-out available nahi hai.", "err");
+      const u = new SpeechSynthesisUtterance("Choti Haveli total " + getBill().total + " rupaye.");
+      u.lang = "hi-IN";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+
+    function shareMenu() {
+      const txt = location.href;
+      if (navigator.share) navigator.share({ title: "Choti Haveli Menu", url: txt });
+      else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => setStatus("Menu link copied: " + txt, "ok"));
+    }
+
+    function repeatLastOrder() {
+      try {
+        const last = JSON.parse(localStorage.getItem("ch_last_order") || "null");
+        if (!last || !Array.isArray(last.items)) return setStatus("Pichla koi saved order nahi mila.", "err");
+        menuData.forEach(m => m.qty = 0);
+        last.items.forEach(li => { const f = menuData.find(m => m.id === li.id); if (f) f.qty = Number(li.qty || 1); });
+        if (last.name) document.getElementById("custName").value = last.name;
+        if (last.phone) document.getElementById("custPhone").value = last.phone;
+        if (last.addressText) document.getElementById("customLocation").value = last.addressText;
+        renderMenu();
+        setStatus("Pichla order cart mein add ho gaya!", "ok");
+      } catch (e) {}
+    }
+
+    function loadSavedAddresses() {
+      const sel = document.getElementById("savedAddrSelect");
+      const list = JSON.parse(localStorage.getItem("ch_addrs") || "[]");
+      sel.innerHTML = '<option value="">Saved Address</option>' + list.map((a, i) => '<option value="' + i + '">' + a.tag + '</option>').join("");
+      const p = JSON.parse(localStorage.getItem("ch_profile") || "null");
+      if (p) {
+        if (p.name && !document.getElementById("custName").value) document.getElementById("custName").value = p.name;
+        if (p.phone && !document.getElementById("custPhone").value) document.getElementById("custPhone").value = p.phone;
+      }
+    }
+
+    function applySavedAddr() {
+      const idx = document.getElementById("savedAddrSelect").value;
+      if (idx === "") return;
+      const list = JSON.parse(localStorage.getItem("ch_addrs") || "[]");
+      if (list[Number(idx)]) document.getElementById("customLocation").value = list[Number(idx)].text;
+    }
+
+    function saveLocalOrderAndAddress(data) {
+      localStorage.setItem("ch_last_order", JSON.stringify(data));
+      localStorage.setItem("ch_profile", JSON.stringify({ name: data.name, phone: data.phone }));
+      const tag = document.getElementById("addrTag").value;
+      const list = JSON.parse(localStorage.getItem("ch_addrs") || "[]");
+      if (!list.some(x => x.text === data.addressText)) {
+        list.unshift({ tag, text: data.addressText });
+        localStorage.setItem("ch_addrs", JSON.stringify(list.slice(0, 8)));
+      }
+      loadSavedAddresses();
+    }
+
+    function onAreaQuickChange() {
+      const area = document.getElementById("areaQuick").value;
+      if (!area) return;
+      const box = document.getElementById("customLocation");
+      if (!box.value.includes(area)) box.value = area + (box.value ? ", " + box.value : "");
+    }
+
+    function toggleWaiterBox() {
+      const b = document.getElementById("waiterBox");
+      b.style.display = b.style.display === "block" ? "none" : "block";
+    }
+
+    function setWaiterQuick(reasonText) {
+      const sel = document.getElementById("waiterReason");
+      const opt = Array.from(sel.options).find(o => o.value === reasonText);
+      sel.value = opt ? reasonText : "Other / Custom Taste";
+      if (!opt) document.getElementById("waiterNote").value = reasonText;
+    }
+
+    function sendWaiterCall() {
+      const tbl = document.getElementById("orderType").value === "HOME_DELIVERY" ? "Home Delivery" : tableNo;
+      const reason = document.getElementById("waiterReason").value;
+      const note = document.getElementById("waiterNote").value.trim();
+      const msg = "Choti Haveli (" + tbl + ") — Waiter Request: " + reason + (note ? " (" + note + ")" : "");
+      const wStatus = document.getElementById("waiterStatus");
+      wStatus.style.color = "#166534";
+      wStatus.textContent = "Request ready: " + msg;
+      if (navigator.share) navigator.share({ title: "Waiter Request", text: msg }).catch(() => {});
+    }
+
+    function onOrderTypeChange() {
+      document.getElementById("tableBadge").textContent = document.getElementById("orderType").value === "HOME_DELIVERY" ? "Home Delivery" : tableNo;
+    }
+
+    function renderCats() {
+      const cats = ["All", "Chaat", "Chowmein", "Burger", "Combos"];
+      document.getElementById("catTabs").innerHTML = cats.map(c =>
+        '<button type="button" class="cat-btn ' + (selectedCat === c ? "active" : "") + '" onclick="selectCat(\'' + c + '\')">' + c + '</button>'
+      ).join("");
+    }
+
+    function selectCat(c) { selectedCat = c; renderCats(); renderMenu(); }
+
+    function rende
